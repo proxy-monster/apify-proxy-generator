@@ -1,0 +1,33 @@
+{
+	"actorSpecification": 1,
+	"name": "proxy-monster-proxy-generator",
+	"title": "proxy.monster Proxy Generator",
+	"description": "Generate ready-to-use residential, ISP, datacenter and IPv6 proxy lines from your proxy.monster account, with country, state and city targeting and rotating or sticky sessions. Export as TXT, CSV or JSON.",
+	"version": "0.1",
+	"buildTag": "latest",
+	"input": "./input_schema.json",
+	"dockerfile": "../Dockerfile",
+	"readme": "../README.md",
+	"storages": {
+		"dataset": {
+			"actorSpecification": 1,
+			"views": {
+				"proxies": {
+					"title": "Proxies",
+					"transformation": { "fields": ["proxy", "service_id", "product", "protocol", "country", "session"] },
+					"display": {
+						"component": "table",
+						"properties": {
+							"proxy": { "label": "Proxy", "format": "text" },
+							"service_id": { "label": "Service", "format": "text" },
+							"product": { "label": "Product", "format": "text" },
+							"protocol": { "label": "Protocol", "format": "text" },
+							"country": { "label": "Country", "format": "text" },
+							"session": { "label": "Session", "format": "text" }
+						}
+					}
+				}
+			}
+		}
+	}
+}

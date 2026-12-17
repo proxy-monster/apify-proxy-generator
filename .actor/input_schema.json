@@ -1,0 +1,89 @@
+{
+	"title": "proxy.monster Proxy Generator",
+	"type": "object",
+	"schemaVersion": 1,
+	"properties": {
+		"apiToken": {
+			"title": "proxy.monster API token",
+			"type": "string",
+			"description": "Create one at dashboard.proxy.monster → Developers → API tokens (scope <code>read</code> is enough). It starts with <code>pm_live_</code>.",
+			"editor": "textfield",
+			"isSecret": true
+		},
+		"serviceId": {
+			"title": "Service ID",
+			"type": "string",
+			"description": "The service to generate proxies for. Leave empty to use your first active service of the chosen product.",
+			"editor": "textfield"
+		},
+		"product": {
+			"title": "Product (when no service ID)",
+			"type": "string",
+			"description": "Used to pick a service when Service ID is empty.",
+			"editor": "select",
+			"enum": ["any", "residential", "unlimited", "isp", "datacenter", "rotating_datacenter", "ipv6"],
+			"enumTitles": ["Any", "Residential", "Unlimited residential", "ISP", "Datacenter", "Rotating datacenter", "IPv6"],
+			"default": "any"
+		},
+		"count": {
+			"title": "Number of lines",
+			"type": "integer",
+			"description": "Gateway products (residential, unlimited, rotating datacenter, IPv6): number of lines. Sticky sessions get one session per line. Dedicated IPs return their own list.",
+			"minimum": 1,
+			"maximum": 10000,
+			"default": 10
+		},
+		"country": {
+			"title": "Country",
+			"type": "string",
+			"description": "ISO 3166-1 alpha-2 code, e.g. US, GB, DE. Leave empty for any country.",
+			"editor": "textfield"
+		},
+		"state": {
+			"title": "State",
+			"type": "string",
+			"description": "By name, e.g. california.",
+			"editor": "textfield"
+		},
+		"city": {
+			"title": "City",
+			"type": "string",
+			"description": "By name, e.g. new york.",
+			"editor": "textfield"
+		},
+		"session": {
+			"title": "Session",
+			"type": "string",
+			"description": "Rotating: new IP per request. Sticky: keep the IP for the chosen minutes.",
+			"editor": "select",
+			"enum": ["rotating", "sticky"],
+			"enumTitles": ["Rotating", "Sticky"],
+			"default": "rotating"
+		},
+		"sessionMinutes": {
+			"title": "Sticky minutes",
+			"type": "integer",
+			"description": "How long a sticky session keeps its IP.",
+			"minimum": 1,
+			"maximum": 1440,
+			"default": 30
+		},
+		"protocol": {
+			"title": "Protocol",
+			"type": "string",
+			"editor": "select",
+			"enum": ["http", "https", "socks5"],
+			"enumTitles": ["HTTP", "HTTPS (TLS to the proxy, residential)", "SOCKS5"],
+			"default": "http"
+		},
+		"format": {
+			"title": "Line format",
+			"type": "string",
+			"editor": "select",
+			"enum": ["host_port_user_pass", "user_pass_at_host_port", "url", "host_port"],
+			"enumTitles": ["host:port:user:pass", "user:pass@host:port", "scheme://user:pass@host:port", "host:port (allowed-IP authentication)"],
+			"default": "host_port_user_pass"
+		}
+	},
+	"required": ["apiToken"]
+}
