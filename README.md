@@ -46,5 +46,6 @@ Chain it before a scraper: run this Actor, then read `proxies.txt` from its defa
 - [proxy.monster API docs](https://github.com/proxy-monster/docs)
 - [MCP server for Claude, ChatGPT, Cursor](https://github.com/proxy-monster/mcp)
 - [n8n node](https://github.com/proxy-monster/n8n-nodes-proxy-monster)
+- Postman workspace: https://www.postman.com/proxy-monster/proxy-monster-api
 - Source: [proxy-monster/apify-proxy-generator](https://github.com/proxy-monster/apify-proxy-generator)
 - Contact: contact@proxy.monster
