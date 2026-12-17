@@ -1,0 +1,21 @@
+{
+	"actorOutputSchemaVersion": 1,
+	"title": "Generated proxies",
+	"properties": {
+		"proxies": {
+			"type": "string",
+			"title": "Proxies (dataset)",
+			"template": "{{links.apiDefaultDatasetUrl}}/items?view=proxies"
+		},
+		"proxiesTxt": {
+			"type": "string",
+			"title": "proxies.txt",
+			"template": "{{links.apiDefaultKeyValueStoreUrl}}/records/proxies.txt"
+		},
+		"summary": {
+			"type": "string",
+			"title": "Summary",
+			"template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+		}
+	}
+}

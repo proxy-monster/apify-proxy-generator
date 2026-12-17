@@ -14,20 +14,50 @@
 			"views": {
 				"proxies": {
 					"title": "Proxies",
-					"transformation": { "fields": ["proxy", "service_id", "product", "protocol", "country", "session"] },
+					"transformation": {
+						"fields": [
+							"proxy",
+							"service_id",
+							"product",
+							"protocol",
+							"country",
+							"session"
+						]
+					},
 					"display": {
 						"component": "table",
 						"properties": {
-							"proxy": { "label": "Proxy", "format": "text" },
-							"service_id": { "label": "Service", "format": "text" },
-							"product": { "label": "Product", "format": "text" },
-							"protocol": { "label": "Protocol", "format": "text" },
-							"country": { "label": "Country", "format": "text" },
-							"session": { "label": "Session", "format": "text" }
+							"proxy": {
+								"label": "Proxy",
+								"format": "text"
+							},
+							"service_id": {
+								"label": "Service",
+								"format": "text"
+							},
+							"product": {
+								"label": "Product",
+								"format": "text"
+							},
+							"protocol": {
+								"label": "Protocol",
+								"format": "text"
+							},
+							"country": {
+								"label": "Country",
+								"format": "text"
+							},
+							"session": {
+								"label": "Session",
+								"format": "text"
+							}
 						}
 					}
 				}
 			}
 		}
-	}
+	},
+	"output": "./output_schema.json",
+	"defaultMemoryMbytes": 256,
+	"minMemoryMbytes": 128
 }
