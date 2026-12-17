@@ -21,8 +21,24 @@
 			"type": "string",
 			"description": "Used to pick a service when Service ID is empty.",
 			"editor": "select",
-			"enum": ["any", "residential", "unlimited", "isp", "datacenter", "rotating_datacenter", "ipv6"],
-			"enumTitles": ["Any", "Residential", "Unlimited residential", "ISP", "Datacenter", "Rotating datacenter", "IPv6"],
+			"enum": [
+				"any",
+				"residential",
+				"unlimited",
+				"isp",
+				"datacenter",
+				"rotating_datacenter",
+				"ipv6"
+			],
+			"enumTitles": [
+				"Any",
+				"Residential",
+				"Unlimited residential",
+				"ISP",
+				"Datacenter",
+				"Rotating datacenter",
+				"IPv6"
+			],
 			"default": "any"
 		},
 		"count": {
@@ -56,8 +72,14 @@
 			"type": "string",
 			"description": "Rotating: new IP per request. Sticky: keep the IP for the chosen minutes.",
 			"editor": "select",
-			"enum": ["rotating", "sticky"],
-			"enumTitles": ["Rotating", "Sticky"],
+			"enum": [
+				"rotating",
+				"sticky"
+			],
+			"enumTitles": [
+				"Rotating",
+				"Sticky"
+			],
 			"default": "rotating"
 		},
 		"sessionMinutes": {
@@ -72,18 +94,40 @@
 			"title": "Protocol",
 			"type": "string",
 			"editor": "select",
-			"enum": ["http", "https", "socks5"],
-			"enumTitles": ["HTTP", "HTTPS (TLS to the proxy, residential)", "SOCKS5"],
-			"default": "http"
+			"enum": [
+				"http",
+				"https",
+				"socks5"
+			],
+			"enumTitles": [
+				"HTTP",
+				"HTTPS (TLS to the proxy, residential)",
+				"SOCKS5"
+			],
+			"default": "http",
+			"description": "HTTP or SOCKS5. HTTPS means TLS to the proxy itself (residential only)."
 		},
 		"format": {
 			"title": "Line format",
 			"type": "string",
 			"editor": "select",
-			"enum": ["host_port_user_pass", "user_pass_at_host_port", "url", "host_port"],
-			"enumTitles": ["host:port:user:pass", "user:pass@host:port", "scheme://user:pass@host:port", "host:port (allowed-IP authentication)"],
-			"default": "host_port_user_pass"
+			"enum": [
+				"host_port_user_pass",
+				"user_pass_at_host_port",
+				"url",
+				"host_port"
+			],
+			"enumTitles": [
+				"host:port:user:pass",
+				"user:pass@host:port",
+				"scheme://user:pass@host:port",
+				"host:port (allowed-IP authentication)"
+			],
+			"default": "host_port_user_pass",
+			"description": "How each line is written. Use host:port only if your IP is allowed on the service."
 		}
 	},
-	"required": ["apiToken"]
+	"required": [
+		"apiToken"
+	]
 }
